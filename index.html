@@ -3,40 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VidioAI - AI Video Maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidioAI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px 8%;display:flex;justify-content:space-between;border-bottom:1px solid #252b3b}
-.logo{font-size:25px;font-weight:bold;color:#9b8cff}
-main{max-width:850px;margin:90px auto;padding:25px;text-align:center}
-h1{font-size:48px}
-p{color:#aab1c5}
-textarea{width:100%;height:130px;padding:18px;border-radius:12px;background:#151c2d;color:white;border:1px solid #414a62;font-size:16px}
-button{margin-top:20px;padding:15px 35px;border:0;border-radius:10px;background:#8065ff;color:white;font-size:17px;cursor:pointer}
-#result{margin-top:25px;color:#b8adff}
-footer{text-align:center;padding:35px;color:#777}
+body{margin:0;background:#090d18;color:white;font-family:Arial;text-align:center}
+header{padding:22px;color:#a895ff;font-size:28px;font-weight:bold}
+main{max-width:750px;margin:55px auto;padding:20px}
+textarea{width:95%;height:100px;padding:14px;background:#171d30;color:white;border:1px solid #555;border-radius:12px;font-size:16px}
+button{margin:18px;padding:14px 30px;background:#8065ff;color:white;border:0;border-radius:10px;font-size:17px}
+video{width:100%;max-width:550px;border-radius:14px;margin-top:20px}
+p{color:#aaa}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ VidioAI</div><div>AI VIDEO MAKER</div></header>
+<header>✦ VidioAI</header>
 <main>
 <h1>Create Videos with AI</h1>
-<p>Turn your imagination into amazing videos.</p>
-<textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+<p>Describe your video idea below.</p>
+<textarea id="prompt" placeholder="A beautiful sunset over the ocean..."></textarea>
 <br>
 <button onclick="generate()">Generate Video ✨</button>
-<div id="result"></div>
+<p id="message"></p>
+
+<h2>Sample Video Preview</h2>
+<video controls playsinline>
+<source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<p>Sample video for preview only.</p>
 </main>
-<footer>Made with VidioAI</footer>
+</body>
 <script>
 function generate(){
 const p=document.getElementById('prompt').value.trim();
-const r=document.getElementById('result');
-if(!p){r.textContent='Please enter a video description.';return;}
-r.textContent='Your video idea has been saved! AI video generation will be connected soon.';
+document.getElementById('message').textContent=
+p ? 'Your prompt is ready! Real AI generation is coming soon.' : 'Please enter a video idea.';
 }
 </script>
-</body>
 </html>
